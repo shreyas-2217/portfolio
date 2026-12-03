@@ -180,9 +180,9 @@ export default function PixelField() {
       aria-hidden="true"
       style={{
         maskImage:
-          "radial-gradient(ellipse 92% 82% at 50% 58%, #000 32%, transparent 88%)",
+          "radial-gradient(ellipse 92% 82% at 50% 58%, var(--color-mask-ink) 32%, transparent 88%)",
         WebkitMaskImage:
-          "radial-gradient(ellipse 92% 82% at 50% 58%, #000 32%, transparent 88%)",
+          "radial-gradient(ellipse 92% 82% at 50% 58%, var(--color-mask-ink) 32%, transparent 88%)",
       }}
     >
       <canvas ref={canvasRef} className="h-full w-full" />

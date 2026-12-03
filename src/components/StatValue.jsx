@@ -1,7 +1,8 @@
 "use client";
 
-import { useInView, useReducedMotion } from "motion/react";
+import { useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { useHydratedReducedMotion } from "@/lib/useHydratedReducedMotion";
 
 /**
  * Mono stat value that counts up from 0 when scrolled into view.
@@ -9,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
  * counting animation is purely visual via aria-hidden.
  */
 export default function StatValue({ value, className = "" }) {
-  const reduce = useReducedMotion();
+  const reduce = useHydratedReducedMotion();
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
   const [display, setDisplay] = useState("0");

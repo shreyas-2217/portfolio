@@ -1,14 +1,15 @@
 "use client";
 
-import { motion, useMotionValue, useSpring, useTransform, useMotionTemplate, useReducedMotion } from "motion/react";
+import { motion, useMotionValue, useSpring, useTransform, useMotionTemplate } from "motion/react";
 import { useRef } from "react";
+import { useHydratedReducedMotion } from "@/lib/useHydratedReducedMotion";
 
 /**
  * 3D tilt card — the tile rotates toward the cursor like a card held up to
  * the light, with a soft glare that follows the pointer. Fine pointers only.
  */
 export default function TiltCard({ children, className = "", max = 7 }) {
-  const reduce = useReducedMotion();
+  const reduce = useHydratedReducedMotion();
   const ref = useRef(null);
 
   const px = useMotionValue(0.5);

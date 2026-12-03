@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useHydratedReducedMotion } from "@/lib/useHydratedReducedMotion";
 
 export default function Reveal({
   as = "div",
@@ -14,7 +15,7 @@ export default function Reveal({
   children,
   ...props
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useHydratedReducedMotion();
 
   if (reduce) {
     const Tag = as;

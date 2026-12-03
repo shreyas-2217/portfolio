@@ -1,9 +1,10 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import LocalClock from "@/components/LocalClock";
 import { openBrief } from "@/lib/brief";
+import { useHydratedReducedMotion } from "@/lib/useHydratedReducedMotion";
 import { navItems, site } from "@/data/site";
 
 const socials = [
@@ -20,7 +21,7 @@ export default function SiteHeader() {
   const closeButtonRef = useRef(null);
   const menuPanelRef = useRef(null);
   const hasOpenedRef = useRef(false);
-  const reduce = useReducedMotion();
+  const reduce = useHydratedReducedMotion();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -91,7 +92,7 @@ export default function SiteHeader() {
     <>
       <header className="fixed inset-x-0 top-0 z-40">
         <div
-          className={`mx-auto flex max-w-[1440px] items-center justify-between px-6 transition-all duration-300 md:px-10 ${
+          className={`mx-auto flex max-w-[1440px] items-center justify-between px-6 transition-[height,background-color,border-color] duration-300 md:px-10 ${
             scrolled
               ? "h-16 border-b border-line bg-paper/85 backdrop-blur-xl"
               : "h-20 border-b border-transparent md:h-24"
@@ -115,7 +116,7 @@ export default function SiteHeader() {
             <button
               type="button"
               onClick={openBrief}
-              className="hidden rounded-full border border-line bg-white/60 px-4 py-2 text-[13px] font-medium text-ink transition-colors hover:border-emerald-300 hover:bg-emerald-50 sm:inline-flex"
+              className="hidden min-h-11 items-center rounded-full border border-line bg-white/60 px-4 text-[13px] font-medium text-ink transition-colors hover:border-emerald-300 hover:bg-emerald-50 sm:inline-flex"
               data-cursor="Brief"
             >
               The 30-sec brief
@@ -126,7 +127,7 @@ export default function SiteHeader() {
               onClick={() => setOpen((value) => !value)}
               aria-expanded={open}
               aria-controls="site-menu"
-              className="group inline-flex items-center gap-2 rounded-full px-1 py-2 text-[13px] font-medium tracking-wide text-ink"
+              className="group inline-flex min-h-11 items-center gap-2 rounded-full px-1 text-[13px] font-medium tracking-wide text-ink"
               data-cursor={open ? "Close" : "Menu"}
             >
               <span>{open ? "Close" : "Menu"}</span>
@@ -244,7 +245,7 @@ export default function SiteHeader() {
                           {item.label}
                         </span>
                         <span
-                          className="ml-auto text-2xl text-faint transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-emerald-600"
+                          className="ml-auto text-2xl text-faint transition-[transform,color] duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-emerald-600"
                           aria-hidden="true"
                         >
                           ↗

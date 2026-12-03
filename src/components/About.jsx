@@ -1,7 +1,9 @@
 import LocalClock from "@/components/LocalClock";
 import Reveal from "@/components/Reveal";
+import ScrollParallax from "@/components/ScrollParallax";
 import SectionHeading from "@/components/SectionHeading";
 import StatValue from "@/components/StatValue";
+import TypeSweep from "@/components/TypeSweep";
 import { ArrowUpRight, Download } from "@/components/Icons";
 import { principles, site } from "@/data/site";
 
@@ -27,48 +29,50 @@ export default function About() {
               />
             </Reveal>
 
-            <Reveal delay={0.12} className="mt-10">
-              <div className="relative overflow-hidden rounded-[2rem] border border-line bg-linear-to-br from-emerald-50 via-white to-orange-50 p-6 md:p-7">
-                <div className="flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.18em] text-faint">
-                  <span>Dossier / 2026</span>
-                  <span>BCA &apos;27</span>
-                </div>
-
-                <div className="mt-7 flex items-end justify-between">
-                  <span className="font-script text-7xl leading-none text-emerald-600 md:text-8xl">
-                    SM
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-rose-400">
-                    est. 2026
-                  </span>
-                </div>
-
-                <p className="mt-6 text-[15px] font-medium text-ink">{site.fullName}</p>
-                <p className="mt-0.5 text-[12px] text-faint">Analytics · Cloud · Applied AI</p>
-
-                <div className="mt-6 grid grid-cols-2 gap-4 border-t border-line/80 pt-4 text-[11px]">
-                  <div>
-                    <span className="block uppercase tracking-[0.14em] text-faint">Based in</span>
-                    <strong className="mt-1 block font-medium text-ink">Bengaluru, IN</strong>
+            <ScrollParallax distance={34} className="mt-10">
+              <Reveal delay={0.12}>
+                <div className="relative isolate overflow-hidden rounded-[2rem] border border-line bg-linear-to-br from-emerald-50 via-white to-orange-50 p-6 md:p-7">
+                  <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.18em] text-faint">
+                    <span>Dossier / 2026</span>
+                    <span>BCA &apos;27</span>
                   </div>
-                  <div>
-                    <span className="block uppercase tracking-[0.14em] text-faint">Local time</span>
-                    <strong className="mt-1 block font-medium text-ink">
-                      <LocalClock city={false} />
-                    </strong>
+
+                  <div className="mt-7 flex items-end justify-between">
+                    <span className="font-script text-7xl leading-none text-emerald-600 md:text-8xl">
+                      SM
+                    </span>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-rose-700">
+                      est. 2026
+                    </span>
+                  </div>
+
+                  <p className="mt-6 text-[15px] font-medium text-ink">{site.fullName}</p>
+                  <p className="mt-0.5 text-[12px] text-faint">Analytics · Cloud · Applied AI</p>
+
+                  <div className="mt-6 grid grid-cols-2 gap-4 border-t border-line/80 pt-4 text-[11px]">
+                    <div>
+                      <span className="block uppercase tracking-[0.14em] text-faint">Based in</span>
+                      <strong className="mt-1 block font-medium text-ink">Bengaluru, IN</strong>
+                    </div>
+                    <div>
+                      <span className="block uppercase tracking-[0.14em] text-faint">Local time</span>
+                      <strong className="mt-1 block font-medium text-ink">
+                        <LocalClock city={false} />
+                      </strong>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </Reveal>
+              </Reveal>
+            </ScrollParallax>
           </div>
 
           <div className="lg:pt-16">
             <Reveal>
               <p className="text-2xl leading-snug text-ink md:text-[1.7rem]">
                 Most of my work starts with a small question:{" "}
-                <span className="font-accent italic text-emerald-600">
+                <TypeSweep className="font-accent italic">
                   what is this data actually trying to say?
-                </span>
+                </TypeSweep>
               </p>
             </Reveal>
 
@@ -96,7 +100,7 @@ export default function About() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
                   href="#work"
-                  className="group inline-flex items-center gap-2 rounded-full bg-emerald-50 px-4 py-2.5 text-[13px] font-medium text-emerald-700 transition-colors hover:bg-emerald-100"
+                  className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-50 px-4 text-[13px] font-medium text-emerald-700 transition-colors hover:bg-emerald-100"
                   data-cursor="Scroll"
                 >
                   Explore the projects
@@ -109,7 +113,7 @@ export default function About() {
                   href={site.resume}
                   target="_blank"
                   rel="noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-[13px] font-medium text-ink transition-colors hover:border-ink/25"
+                  className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-[13px] font-medium text-ink transition-colors hover:border-ink/25"
                   data-cursor="View"
                 >
                   Read the résumé
@@ -122,7 +126,7 @@ export default function About() {
               <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-line pt-8 sm:grid-cols-4 sm:gap-4">
                 {stats.map((stat, index) => (
                   <div key={stat.label} className="flex flex-col">
-                    <dt className="order-2 mt-2 text-[11px] font-medium uppercase tracking-[0.12em] text-body">
+                    <dt className="order-2 mt-2 min-h-[33px] text-[11px] font-medium uppercase tracking-[0.12em] text-body">
                       {stat.label}
                     </dt>
                     <dd className="order-1">
@@ -147,7 +151,7 @@ export default function About() {
               delay={index * 0.08}
               y={24}
               scale={0.97}
-              className="principle-card group rounded-3xl border border-line bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-tile"
+              className="principle-card group rounded-3xl border border-line bg-white p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-tile"
             >
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-semibold tabular-nums tracking-[0.14em] text-emerald-700">

@@ -39,7 +39,7 @@ export default function Contact() {
     <section id="contact" className="relative scroll-mt-24 px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto w-full max-w-6xl">
         <Reveal y={30} scale={0.97}>
-          <div className="relative overflow-hidden rounded-[2rem] border border-line bg-linear-to-br from-white via-emerald-50/70 to-orange-50/70 p-6 md:rounded-[2.5rem] md:p-10 lg:p-12">
+          <div className="relative isolate overflow-hidden rounded-[2rem] border border-line bg-linear-to-br from-white via-emerald-50/70 to-orange-50/70 p-6 md:rounded-[2.5rem] md:p-10 lg:p-12">
             <div
               className="pointer-events-none absolute -right-16 -top-20 size-72 rounded-full bg-emerald-200/40 blur-3xl"
               aria-hidden="true"
@@ -53,7 +53,7 @@ export default function Contact() {
 
             <div className="relative grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
               <div>
-                <p className="flex items-center gap-3 font-mono text-[10px] font-medium uppercase tracking-[0.24em] text-faint">
+                <p className="flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.24em] text-faint">
                   <span className="text-emerald-700">05</span>
                   <span className="h-px w-7 bg-line" aria-hidden="true" />
                   Contact
@@ -61,7 +61,7 @@ export default function Contact() {
 
                 <div className="mt-4 inline-block">
                   <h2 className="font-script text-[3rem] leading-[0.95] text-ink sm:text-6xl md:text-[4.4rem]">
-                    Let&apos;s <span className="text-emerald-500">connect</span>
+                    Let&apos;s <span className="text-emerald-600">connect</span>
                   </h2>
 
                   <svg
@@ -89,7 +89,7 @@ export default function Contact() {
                   <CopyEmail />
                   <a
                     href={`mailto:${site.email}`}
-                    className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-ink/85"
+                    className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 text-[13px] font-medium text-white shadow-lift transition-[background-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-ink/90 hover:shadow-ink-lift"
                     data-cursor="Mail"
                   >
                     Say hello
@@ -103,7 +103,7 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={openBrief}
-                  className="mt-5 inline-flex items-center gap-2 text-[12px] font-medium text-emerald-700 transition-colors hover:text-emerald-800"
+                  className="mt-3 inline-flex min-h-11 items-center gap-2 text-[12px] font-medium text-emerald-700 transition-colors hover:text-emerald-800"
                   data-cursor="Brief"
                 >
                   Hiring? Read the 30-second brief
@@ -118,7 +118,7 @@ export default function Contact() {
               </div>
 
               <div>
-                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-faint">
+                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-faint">
                   Elsewhere
                 </p>
 
@@ -147,7 +147,7 @@ export default function Contact() {
                           </span>
                           <ArrowUpRight
                             size={15}
-                            className="ml-auto shrink-0 text-faint transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-emerald-600"
+                            className="ml-auto shrink-0 text-faint transition-[transform,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-emerald-600"
                           />
                         </a>
                       </li>
@@ -156,7 +156,7 @@ export default function Contact() {
                 </ul>
 
                 <div className="mt-6 rounded-2xl border border-emerald-100 bg-white/70 p-4 backdrop-blur-sm">
-                  <div className="flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-emerald-700">
+                  <div className="flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-emerald-700">
                     <span className="relative flex size-2">
                       <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-70" />
                       <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />

@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
+import { useHydratedReducedMotion } from "@/lib/useHydratedReducedMotion";
 
 /**
  * Animated section heading:
@@ -18,7 +18,7 @@ export default function SectionHeading({
   align = "left",
   className = "",
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useHydratedReducedMotion();
   const centered = align === "center";
 
   const line = reduce
@@ -56,7 +56,7 @@ export default function SectionHeading({
     >
       <motion.p
         variants={line}
-        className="flex items-center gap-3 font-mono text-[10px] font-medium uppercase tracking-[0.24em] text-faint"
+        className="flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.24em] text-faint"
       >
         {index ? <span className="text-emerald-700">{index}</span> : null}
         <motion.span
@@ -77,7 +77,7 @@ export default function SectionHeading({
           className="font-script text-[2.9rem] leading-[0.95] text-ink sm:text-6xl md:text-[4.25rem]"
         >
           {title}
-          {accent ? <span className="text-emerald-500"> {accent}</span> : null}
+          {accent ? <span className="text-emerald-600"> {accent}</span> : null}
         </motion.h2>
 
         <svg

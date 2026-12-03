@@ -1,14 +1,15 @@
 "use client";
 
-import { motion, useMotionValue, useSpring, useReducedMotion } from "motion/react";
+import { motion, useMotionValue, useSpring } from "motion/react";
 import { useRef } from "react";
+import { useHydratedReducedMotion } from "@/lib/useHydratedReducedMotion";
 
 /**
  * Magnetic wrapper — children lean gently toward the cursor while it hovers,
  * then spring back. Fine pointers only; disabled for reduced motion.
  */
 export default function Magnetic({ children, strength = 0.35, className = "" }) {
-  const reduce = useReducedMotion();
+  const reduce = useHydratedReducedMotion();
   const ref = useRef(null);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);

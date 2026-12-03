@@ -1,12 +1,13 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import CopyEmail from "@/components/CopyEmail";
 import { ArrowUpRight, Close, Download, Github, Linkedin, Mail } from "@/components/Icons";
 import LocalClock from "@/components/LocalClock";
 import { site } from "@/data/site";
 import { BRIEF_EVENT } from "@/lib/brief";
+import { useHydratedReducedMotion } from "@/lib/useHydratedReducedMotion";
 
 const roles = [
   {
@@ -68,7 +69,7 @@ export default function BriefDialog() {
   const panelRef = useRef(null);
   const closeRef = useRef(null);
   const restoreRef = useRef(null);
-  const reduce = useReducedMotion();
+  const reduce = useHydratedReducedMotion();
   const current = roles.find((entry) => entry.id === role) || roles[0];
 
   const onTabKeyDown = (event) => {
@@ -172,7 +173,7 @@ export default function BriefDialog() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="brief-title"
-            className="relative max-h-[90svh] w-full max-w-2xl overflow-y-auto rounded-[2rem] border border-line bg-paper p-6 shadow-[0_40px_120px_-40px_rgba(14,23,38,0.45)] sm:p-8"
+            className="relative max-h-[90svh] w-full max-w-2xl overflow-y-auto rounded-[2rem] border border-line bg-paper p-6 shadow-dialog sm:p-8"
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: 40, scale: 0.98 }}
             animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: 26, scale: 0.99 }}
@@ -206,21 +207,21 @@ export default function BriefDialog() {
 
             <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="rounded-2xl border border-line bg-white p-3">
-                <dt className="text-[10px] uppercase tracking-[0.14em] text-faint">Based in</dt>
+                <dt className="text-[11px] uppercase tracking-[0.14em] text-faint">Based in</dt>
                 <dd className="mt-1 text-[13px] font-medium text-ink">Bengaluru, IN</dd>
               </div>
               <div className="rounded-2xl border border-line bg-white p-3">
-                <dt className="text-[10px] uppercase tracking-[0.14em] text-faint">Local time</dt>
+                <dt className="text-[11px] uppercase tracking-[0.14em] text-faint">Local time</dt>
                 <dd className="mt-1 text-[13px] font-medium text-ink">
                   <LocalClock city={false} />
                 </dd>
               </div>
               <div className="rounded-2xl border border-line bg-white p-3">
-                <dt className="text-[10px] uppercase tracking-[0.14em] text-faint">Studying</dt>
+                <dt className="text-[11px] uppercase tracking-[0.14em] text-faint">Studying</dt>
                 <dd className="mt-1 text-[13px] font-medium text-ink">BCA · CHRIST</dd>
               </div>
               <div className="rounded-2xl border border-line bg-white p-3">
-                <dt className="text-[10px] uppercase tracking-[0.14em] text-faint">Graduating</dt>
+                <dt className="text-[11px] uppercase tracking-[0.14em] text-faint">Graduating</dt>
                 <dd className="mt-1 text-[13px] font-medium text-ink">2027</dd>
               </div>
             </dl>
@@ -260,7 +261,7 @@ export default function BriefDialog() {
               <ul className="mt-4 space-y-3">
                 {current.proof.map((item, index) => (
                   <li key={item.name} className="flex gap-3">
-                    <span className="mt-0.5 text-[10px] font-semibold tabular-nums text-emerald-700">
+                    <span className="mt-0.5 text-[11px] font-semibold tabular-nums text-emerald-700">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <div>
@@ -273,7 +274,7 @@ export default function BriefDialog() {
             </div>
 
             <div className="mt-4 rounded-2xl bg-paper-soft p-4">
-              <p className="text-[10px] uppercase tracking-[0.16em] text-faint">Currently</p>
+              <p className="text-[11px] uppercase tracking-[0.16em] text-faint">Currently</p>
               <p className="mt-1 text-[13px] leading-relaxed text-body">{site.currently}</p>
             </div>
 

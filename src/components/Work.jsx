@@ -145,7 +145,7 @@ function Tile({ project }) {
   return (
     <TiltCard className="h-full">
       <article
-        className={`work-tile group relative isolate flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-white/10 shadow-tile transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-lift ${
+        className={`work-tile group relative isolate flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-white/10 shadow-tile transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-lift ${
           featured ? "min-h-[360px]" : "min-h-[240px]"
         } ${span}`}
       >
@@ -168,16 +168,16 @@ function Tile({ project }) {
 
       <div className={`relative flex h-full flex-1 flex-col ${featured ? "p-6 md:p-7" : "p-5"}`}>
         <div className="flex items-center justify-between">
-          <span className="rounded-full border border-white/25 bg-white/10 px-2.5 py-1 font-mono text-[10px] font-medium tabular-nums tracking-[0.12em] text-white/85 backdrop-blur-sm">
+          <span className="rounded-full border border-white/25 bg-white/10 px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums tracking-[0.12em] text-white/90 backdrop-blur-sm">
             {project.number}
           </span>
-          <span className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-white/55">
+          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-white/75">
             {project.year}
           </span>
         </div>
 
         <div className={`mt-auto ${featured ? "pt-8" : "pt-5"}`}>          {featured ? (
-            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-white/60">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-white/80">
               {project.discipline}
             </p>
           ) : null}
@@ -190,16 +190,16 @@ function Tile({ project }) {
           >
             {project.title}
           </h3>
-          <p className="mt-1 text-[11.5px] text-white/65">{project.subtitle}</p>
+          <p className="mt-1 text-[12px] text-white/80">{project.subtitle}</p>
 
           {featured ? (
-            <p className="mt-3 max-w-sm text-[13px] leading-relaxed text-white/75">
+            <p className="mt-3 max-w-sm text-[13.5px] leading-relaxed text-white/85">
               {project.summary}
             </p>
           ) : null}
 
           {!featured && project.size === "wide" ? (
-            <p className="mt-1.5 max-w-md text-[12px] leading-snug text-white/70">
+            <p className="mt-1.5 max-w-md text-[12.5px] leading-snug text-white/85">
               {project.summary}
             </p>
           ) : null}
@@ -209,7 +209,7 @@ function Tile({ project }) {
               {project.highlights.slice(0, 3).map((highlight) => (
                 <li
                   key={highlight}
-                  className="flex items-center gap-2 text-[11.5px] text-white/70"
+                  className="flex items-center gap-2 text-[12px] text-white/85"
                 >
                   <span
                     className="size-1 shrink-0 rounded-full bg-white/50"
@@ -225,7 +225,7 @@ function Tile({ project }) {
             {project.stack.slice(0, featured ? 5 : 2).map((tech) => (
               <span
                 key={tech}
-                className="rounded-md border border-white/10 bg-white/10 px-2 py-1 font-mono text-[9.5px] font-medium tracking-tight text-white/80 backdrop-blur-md"
+                className="rounded-md border border-white/10 bg-white/10 px-2 py-1 font-mono text-[10.5px] font-medium tracking-tight text-white/90 backdrop-blur-md"
               >
                 {tech}
               </span>
@@ -250,7 +250,7 @@ function Tile({ project }) {
                 href={secondary.href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 text-white/60 transition-colors hover:text-white"
+                className="inline-flex items-center gap-1 text-white/80 transition-colors hover:text-white"
                 data-cursor="Open"
               >
                 {secondary.label}
@@ -298,7 +298,7 @@ export default function Work() {
             href={site.github}
             target="_blank"
             rel="noreferrer"
-            className="group mt-4 flex flex-col justify-between gap-6 rounded-[1.75rem] border border-line bg-white p-6 transition-all duration-300 hover:border-emerald-200 hover:shadow-tile sm:flex-row sm:items-center md:p-7"
+            className="group mt-4 flex flex-col justify-between gap-6 rounded-[1.75rem] border border-line bg-white p-6 transition-[border-color,box-shadow] duration-300 hover:border-emerald-200 hover:shadow-tile sm:flex-row sm:items-center md:p-7"
             data-cursor="Open"
           >
             <div className="flex items-center gap-4">
@@ -314,7 +314,7 @@ export default function Work() {
                 </p>
               </div>
             </div>
-            <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-emerald-600">
+            <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-emerald-700">
               @shreyas-2217
               <ArrowUpRight
                 size={15}

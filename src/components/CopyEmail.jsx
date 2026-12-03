@@ -21,7 +21,7 @@ export default function CopyEmail({ className = "" }) {
     <button
       type="button"
       onClick={copy}
-      className={`group inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2.5 text-[13px] font-medium text-ink transition-colors hover:border-emerald-300 hover:bg-emerald-50 ${className}`}
+      className={`group inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-4 text-[13px] font-medium text-ink transition-colors hover:border-emerald-300 hover:bg-emerald-50 ${className}`}
       data-cursor="Copy"
     >
       <span className="tabular-nums">{copied ? "Copied to clipboard" : site.email}</span>
